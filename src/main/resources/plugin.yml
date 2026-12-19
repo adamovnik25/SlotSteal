@@ -1,0 +1,21 @@
+name: WebShop
+version: '${project.version}'
+main: me.webshop.WebShopPlugin
+api-version: '1.21'
+description: Admin shop with an in-game GUI and a browser panel for adding items.
+depend: [Vault]
+softdepend: [Essentials, CMI]
+
+commands:
+  shop:
+    description: Open the shop
+    usage: /<command> [panel|additem|reload]
+    aliases: [webshop]
+
+permissions:
+  webshop.use:
+    description: Open the shop and buy / sell items
+    default: true
+  webshop.admin:
+    description: Manage the shop (web panel, additem, reload)
+    default: op
