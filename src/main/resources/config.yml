@@ -1,0 +1,112 @@
+# ============================================================
+#  WebShop - admin shop with a browser panel
+#  Players: /shop            Admins: /shop panel  (gives a one-time login link)
+# ============================================================
+
+web:
+  enabled: true
+  bind: "0.0.0.0"
+  # Port the panel listens on. On hosted servers you may need to ask for / open an extra port.
+  port: 8123
+  # What the admin types into the browser. Replace YOUR-SERVER-IP with your server's address.
+  public-url: "http://YOUR-SERVER-IP:8123"
+  # How long a browser stays logged in after using the link from /shop panel
+  session-minutes: 60
+  currency-symbol: "$"
+
+gui:
+  title: "&6Shop"
+
+# Player-run Buy Now auction house (/ah). Separate from the admin shop above.
+auctions:
+  enabled: true
+  # How long a listing stays up before the item is returned to the seller.
+  listing-duration-hours: 24
+  # Percentage of the sale price the server keeps. 0 = seller gets 100%.
+  tax-percent: 5
+  max-listings-per-player: 5
+  min-price: 1
+  max-price: 10000000
+
+# Buy orders (/orders): a player pre-pays for N of an item at a fixed price per unit;
+# anyone can sell into it, fully or partially, until it's full, cancelled, or it expires.
+orders:
+  enabled: true
+  duration-hours: 48
+  # Percentage the server keeps from each sale into an order. 0 = seller gets 100%.
+  tax-percent: 5
+  max-orders-per-player: 5
+  min-price: 1
+  max-price: 10000000
+  # Highest amount a single order can ask for (prevents absurd escrow amounts).
+  max-amount: 6400
+
+# WebShop's own built-in economy. No other economy plugin (like EssentialsX) is needed when this
+# is on: it registers itself through Vault, the same way EssentialsX or any other money plugin would.
+# Turn this off only if you'd rather keep using another economy plugin instead.
+economy:
+  enabled: true
+  starting-balance: 100
+  currency-symbol: "$"
+  currency-name-singular: "Dollar"
+  currency-name-plural: "Dollars"
+
+messages:
+  prefix: "&8[&6Shop&8] &7"
+  no-permission: "&cYou don't have permission."
+  players-only: "&cOnly players can use this."
+  player-not-found: "&cPlayer not found."
+  error-generic: "&cSomething went wrong. Try again."
+  no-economy: "&cNo economy plugin found. Install Vault and an economy plugin (e.g. EssentialsX)."
+  bought: "&aBought &f{amount}x {item} &afor &f{price}&a."
+  sold: "&aSold &f{amount}x {item} &afor &f{price}&a."
+  no-money: "&cYou don't have enough money."
+  no-space: "&cYour inventory is full."
+  no-items: "&cYou don't have that item."
+  not-for-sale: "&cThat isn't available."
+  item-gone: "&cThat item was just removed from the shop."
+  hold-item: "&cHold the item you want to add in your hand."
+  added: "&aAdded &f{item} &ato the shop (buy: {buy}, sell: {sell})."
+  bad-price: "&cPrices must be numbers of 0 or more, or - to disable."
+  price-needed: "&cSet at least a buy price or a sell price."
+  panel-header: "&aOpen the admin panel (link works once, expires in 10 minutes):"
+  panel-disabled: "&cThe web panel is turned off in config.yml (web.enabled)."
+  panel-not-running: "&cThe web panel failed to start. Check the console (is the port free?)."
+  panel-url-hint: "&eSet web.public-url in config.yml to your server's real address, then /shop reload."
+  reloaded: "&aReloaded."
+  usage: "&7Usage: /shop &8| &7/shop panel &8| &7/shop additem <buy|-> [sell|-] [category] &8| &7/shop reload"
+
+  ah-usage: "&7Usage: /ah &8| &7/ah sell <price> &8| &7/ah mine &8| &7/ah collect"
+  ah-disabled: "&cThe auction house is turned off."
+  ah-empty-hand: "&cHold the item you want to sell."
+  ah-too-cheap: "&cMinimum price is {min}."
+  ah-too-expensive: "&cMaximum price is {max}."
+  ah-too-many: "&cYou can only have {max} active listings at once."
+  ah-listed: "&aListed &f{item} &afor &f{price}&a."
+  ah-bought: "&aBought! Check your inventory."
+  ah-gone: "&cThat listing is no longer available."
+  ah-cancelled: "&aListing cancelled, item returned."
+  ah-collected: "&aCollected &f{amount} &aitem stack(s)."
+  ah-nothing-to-collect: "&7You have nothing waiting."
+
+  orders-usage: "&7Usage: /orders &8| &7/orders post <amount> <price> &8| &7/orders mine &8| &7/orders collect"
+  orders-disabled: "&cBuy orders are turned off."
+  orders-bad-amount: "&cAmount must be a whole number between 1 and {max}."
+  orders-too-many: "&cYou can only have {max} active orders at once."
+  orders-posted: "&aPosted an order to buy &f{amount}x {item} &aat &f{price} &aeach &8(total &f{total}&8)."
+  orders-sold: "&aSold into the order! Money added to your balance."
+  orders-gone: "&cThat order is no longer available."
+  orders-cancelled: "&aOrder cancelled, unfilled money refunded."
+  orders-collected: "&aCollected &f{amount} &aitem stack(s)."
+  orders-nothing-to-collect: "&7You have nothing waiting."
+
+  eco-balance-self: "&7Your balance: &f{balance}"
+  eco-balance-other: "&7{player}'s balance: &f{balance}"
+  eco-pay-usage: "&7Usage: /pay <player> <amount>"
+  eco-pay-self: "&cYou can't pay yourself."
+  eco-pay-sent: "&aSent &f{amount} &ato &f{player}&a."
+  eco-pay-received: "&aYou received &f{amount} &afrom &f{player}&a."
+  eco-baltop-header: "&6Richest players:"
+  eco-baltop-line: "&7{pos}. &f{player} &8- &a{balance}"
+  eco-usage: "&7Usage: /eco <give|take|set> <player> <amount>"
+  eco-set-ok: "&a{player}'s balance is now &f{balance}&a."
